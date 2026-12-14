@@ -15,21 +15,19 @@ Cách làm: [docs/03](../docs/03-tram-1-mo-hinh.md). Trả lời theo **thực t
 
 ## Bộ chỉ số của mô hình: đo được hay chưa
 
-Bộ chỉ số B2C. Đóng vai người vận hành Keeply: "số này nằm ở hệ thống nào". Chưa mở Khối 2.
+Bộ chỉ số B2C theo slide "Bộ chỉ số B2C" (deck Day 27, p31): 6 dòng đầu là đúng các chỉ số trên slide. Phần sau là các chỉ số deck nhắc ở p30 ("ba thứ Day 24 chưa bắt bạn tính") và các số Day 24 cần để tính ngưỡng. Đóng vai người vận hành Keeply: "số này nằm ở hệ thống nào". Chưa mở Khối 2.
 
 | Chỉ số | Trạng thái | Số nằm ở đâu / cần gì để đo |
 |---|---|---|
-| Kích hoạt (làm xong việc thật đầu tiên) | Đo được hôm nay | Bảng sự kiện của app: sự kiện `meeting_recorded` + `summary_created`, nối với `signup` theo user_id |
-| Đường giữ chân theo đợt (W1…W8) | Đo được hôm nay | Bảng sự kiện của app, gom theo tuần đăng ký; "còn" = có biên bản thật trong tuần |
-| Nhịp dùng tự nhiên (bao lâu khách tự cần ghi một cuộc họp) | Chưa biết cách đo | Đếm được số biên bản/tuần mỗi người, nhưng không biết người đó có bao nhiêu cuộc họp thật ngoài app: không có lịch của họ, nên không biết Keeply bắt được bao nhiêu phần nhịp đó |
-| Dùng thử → trả tiền | Đo được hôm nay | Cổng thanh toán (giao dịch đầu tiên thành công) nối với bảng đăng ký theo user_id |
-| Tỷ lệ rời bỏ người trả tiền (tháng) | Chưa đo được, làm được trong 2 tuần | Cần chờ hết chu kỳ gia hạn tháng đầu tiên rồi xuất báo cáo huỷ / thanh toán thất bại từ cổng thanh toán |
+| ★ Sau 30 ngày, tỷ lệ người ở lại đã ngừng rơi chưa (đường giữ chân theo đợt) | Đo được hôm nay | Bảng sự kiện của app, gom theo tuần đăng ký; "còn" = có biên bản thật trong tuần |
+| % người mới làm được một việc có ích ngay ngày đầu | Đo được hôm nay | Bảng sự kiện của app: `meeting_recorded` + `summary_created` trong 24 giờ sau `signup`, nối theo user_id |
+| Tiền AI của nhóm dùng nặng ÷ doanh thu mỗi người | Chưa đo được, làm được trong 2 tuần | Hoá đơn nhà cung cấp mô hình chỉ có tổng tiền. Cần gắn user_id vào mỗi lần gọi API rồi xếp hạng chi phí theo người. Hôm nay chỉ có số kế hoạch Khối 1: 85.000 ÷ 99.000 ≈ 0,86 |
+| % người dùng thử chuyển sang trả tiền | Đo được hôm nay | Cổng thanh toán (giao dịch đầu tiên thành công) nối với bảng đăng ký theo user_id |
+| Sau 12 tháng còn bao nhiêu người trả tiền | Chưa biết cách đo | App mới chạy 1 tháng, chưa đợt nào đi hết 12 tháng. Trước đó chỉ suy được từ tỷ lệ rời bỏ tháng, mà số đó cũng chưa có |
+| LTV / CAC | Chưa biết cách đo | Cần đời khách thật và CAC thật. Hôm nay chỉ suy được từ giả định Khối 1, chưa phải số đo |
+| Thời gian hoàn vốn CAC | Chưa đo được, làm được trong 2 tuần | Tính được ngay khi có CAC thực tế (UTM) và chi phí AI theo user_id (hai dòng dưới) |
+| Tiền AI tiêu cho người không trả tiền (p30) | Chưa đo được, làm được trong 2 tuần | Như dòng nhóm dùng nặng, lọc theo gói miễn phí. Hôm nay chỉ có đơn giá kế hoạch 2.500đ/người/tháng (Khối 1) |
+| Chi phí AI trung bình mỗi người trả tiền | Chưa đo được, làm được trong 2 tuần | Như trên; hôm nay chỉ có số kế hoạch 28.000đ (Khối 1) |
 | CAC thực tế mỗi người trả tiền | Chưa đo được, làm được trong 2 tuần | Hôm nay chỉ có CAC kế hoạch (Khối 1: 420.000đ). Cần gắn UTM cho từng nhóm quảng cáo và nối chi tiêu Ads Manager với người trả tiền mới |
-| Hoàn vốn CAC (tháng) | Chưa đo được, làm được trong 2 tuần | Tính được ngay khi có CAC thực tế và chi phí AI mỗi người trả tiền (hai dòng ở trên và dưới) |
-| LTV và LTV/CAC | Chưa biết cách đo | Cần đời khách thật; app mới có 1 tháng, chưa ai đi hết vòng đời. Hôm nay chỉ suy được từ giả định Khối 1, chưa phải số đo |
-| Doanh thu trung bình mỗi người trả tiền (ARPU) | Đo được hôm nay | Cổng thanh toán: doanh thu tháng ÷ số người trả tiền (có trừ hoàn tiền và mã giảm giá) |
-| Chi phí AI mỗi người trả tiền | Chưa đo được, làm được trong 2 tuần | Hoá đơn nhà cung cấp mô hình chỉ có tổng tiền. Cần gắn user_id và gói (miễn phí / trả tiền) vào mỗi lần gọi API rồi xuất theo ngày |
-| Chi phí AI của người dùng nặng (10% dùng nhiều nhất) | Chưa đo được, làm được trong 2 tuần | Như dòng trên; sau khi gắn user_id thì xếp hạng chi phí theo người |
-| Chi phí AI của người dùng miễn phí | Chưa đo được, làm được trong 2 tuần | Như dòng trên, lọc theo gói miễn phí. Hôm nay chỉ có đơn giá kế hoạch 2.500đ/người/tháng (Khối 1) |
-| Lãi gộp mỗi người trả tiền | Chưa đo được, làm được trong 2 tuần | Doanh thu từ cổng thanh toán trừ chi phí AI đã gắn user_id |
-| Giới thiệu, lan truyền (người dự họp nhận biên bản rồi đăng ký) | Chưa biết cách đo | Biên bản gửi đi chưa có link theo dõi; không biết người đăng ký mới có đến từ một biên bản được chia sẻ hay không |
+| Tỷ lệ rời bỏ người trả tiền (tháng) | Chưa đo được, làm được trong 2 tuần | Chờ hết chu kỳ gia hạn tháng đầu tiên rồi xuất báo cáo huỷ / thanh toán thất bại từ cổng thanh toán |
+| Nhịp dùng tự nhiên (bao lâu khách tự cần ghi một cuộc họp) | Chưa biết cách đo | Đếm được số biên bản/tuần mỗi người, nhưng không biết người đó có bao nhiêu cuộc họp thật ngoài app: không có lịch của họ, nên không biết Keeply bắt được bao nhiêu phần nhịp đó |

@@ -24,7 +24,7 @@ Mỗi chỉ số trong `2-metrics.csv` một dòng, cùng `id`. Cột "Nguồn" 
 | G1 | Tỷ lệ rời bỏ người trả tiền (tháng) | ≤ 5,6%/tháng | 5,6–16,9%/tháng | > 16,9%/tháng | TỰ TÍNH: xem phép tính G1 | 5,6% là mức rời bỏ tối đa để LTV/CAC ≥ 3; trên 16,9% thì đời khách ngắn hơn thời gian hoàn vốn, mỗi khách lỗ |
 | G2 | Hoàn vốn CAC (tháng) | ≤ 6 tháng | 6–17,7 tháng | > 17,7 tháng | TỰ TÍNH: xem phép tính G2 | 6 tháng là mục tiêu Khối 1; 17,7 tháng là đời khách ở mức rời bỏ mục tiêu, hoàn vốn lâu hơn thế thì khách rời trước khi trả xong CAC |
 
-Không dùng nhãn NGÀNH: tôi chưa có số benchmark trong deck khớp đúng định nghĩa của L1 và O1, nên theo đề, chuyển sang TỰ ĐO thay vì bịa.
+Không dùng nhãn NGÀNH: lúc đặt ngưỡng (commit 43ae6c9) tôi chưa có số benchmark trong deck khớp đúng định nghĩa của L1 và O1, nên theo đề, chuyển sang TỰ ĐO thay vì bịa. Phần đối chiếu với deck nằm ở mục cuối; phần đó viết sau khi đã tô màu và **không** dùng để tô màu.
 
 ## Phép tính TỰ TÍNH
 
@@ -76,3 +76,16 @@ Quy mức rời bỏ tháng của G1 ra mức rơi mỗi tuần của đường 
 
 - Hoàn vốn = O3 ÷ (99.000 − L3 − O2); theo kế hoạch = 420.000 ÷ 71.000 ≈ 5,92 tháng → **Xanh ≤ 6 tháng** (mục tiêu Khối 1)
 - Đời khách ở mức rời bỏ mục tiêu = 1 ÷ 0,0563 ≈ 17,75 tháng; hoàn vốn lâu hơn đời khách thì LTV < CAC → **Đỏ > 17,7 tháng** (làm tròn xuống cho chặt hơn)
+
+## Đối chiếu benchmark NGÀNH trong deck (thêm 14/12/2026, sau khi đã tô màu)
+
+Bảng ngưỡng ở trên giữ nguyên như bản đã commit trước khi mở Khối 2. Đổi ngưỡng sau khi đã thấy số tháng đầu là đặt lại đích sau khi bắn. Mục này chỉ dùng để kiểm xem ngưỡng của tôi có lệch xa ngành không, và để đổi ngưỡng ở chu kỳ sau.
+
+| Chỉ số | Benchmark trong deck Day 27 | Đối chiếu | Dùng thế nào |
+|---|---|---|---|
+| O1 · Đăng ký → trả tiền | NGÀNH: RevenueCat, State of Subscription Apps 2026 (03/2026), trung vị app AI: dùng thử → trả tiền 8,5% (app không AI 5,6%); deck p31 đặt xanh > 8,5% · vàng 5–8,5% · đỏ < 5% · kiểm tra 14/12/2026 | Nếu dùng mức này, tháng đầu 5,1% sẽ là VÀNG, sát mép đỏ. Nhưng định nghĩa khác: RevenueCat đo từ lúc bắt đầu dùng thử, O1 đo từ lúc đăng ký | Dashboard giữ XÁM theo ngưỡng đã commit. Ngày 13/02/2027 khi có mốc TỰ ĐO, đặt ngưỡng O1 ghép hai nguồn: đỏ < 5% (NGÀNH), xanh theo mốc TỰ ĐO |
+| L1 · Kích hoạt ngày đầu | Deck p31: "% người mới làm được một việc có ích ngay ngày đầu", xanh "cao hơn mốc 30%" / đỏ "thấp hơn mốc", deck ghi rõ dòng này là TỰ ĐO, không có chuẩn ngành · kiểm tra 14/12/2026 | Chính deck nói không có chuẩn ngành, nên giữ TỰ ĐO là đúng | Giữ TỰ ĐO, mốc 13/02/2027 |
+| L2 · Độ dốc giữ chân sau W4 | Deck p27, p31: đèn bật trước của B2C là đường giữ chân "ngừng rơi từ D30" (xanh) / "tới D60 vẫn rơi" (đỏ); không phải số ngành, là tiêu chí hình dạng | Cùng hướng với ngưỡng TỰ TÍNH: đợt 3 rơi 19,4%/tuần từ W4 tới W6 là "vẫn rơi" theo cả hai cách | Giữ ngưỡng TỰ TÍNH vì nó cho mức rơi cụ thể |
+| G1 · Rời bỏ tháng | NGÀNH: RevenueCat 03/2026, trung vị app AI còn 21,1% người trả gói năm sau 12 tháng (app không AI 30,7%) · kiểm tra 14/12/2026 | Quy ngưỡng của tôi ra 12 tháng: xanh 5,63%/tháng → 0,9437^12 ≈ 49,9% còn lại; đỏ 16,9%/tháng → 0,831^12 ≈ 10,8%. Trung vị ngành 21,1% nằm trong dải vàng. **Mục tiêu LTV/CAC ≥ 3 của Khối 1 đòi giữ chân gấp khoảng 2,4 lần trung vị app AI** (49,9 ÷ 21,1 ≈ 2,4) | Không so thẳng được (ngành đo gói năm, Keeply là gói tháng), nhưng đây là cảnh báo: G1 xanh rất khó đạt; mang ra cổng ngày 90 |
+| G2 · Hoàn vốn CAC | Deck p31: kết quả B2C "LTV/CAC ≥ 3 lần · hoàn vốn < 12 tháng" | Khối 1 đặt ≤ 6 tháng, chặt hơn deck. Ước tính tháng đầu 12,3 tháng trượt cả mốc của deck | Giữ 6 tháng vì đó là mục tiêu công ty trong đề |
+| Tiền AI nhóm dùng nặng ÷ doanh thu mỗi người (không có trên bảng) | Deck p31: xanh < 0,3 · vàng 0,3–0,6 · đỏ > 0,6 (TỰ TÍNH, không phải ngành) | Ngay Khối 1 đã là 85.000 ÷ 99.000 ≈ 0,86 → đỏ theo mức của deck. L3 là trung bình nên che mất nhóm này | Ghi nhận thiếu sót: bản dashboard sau thay O1 bằng chỉ số này (giữ tối đa 8). Hiện Luật 3 đã nhắm vào tài khoản vượt 71.000đ/tháng |
